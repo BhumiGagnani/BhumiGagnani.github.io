@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhumi Gagnani – Earth Observation & Hydrology</title>
+<meta name="description" content="Bhumi Gagnani, environmental engineer and junior researcher in Earth Observation at Eurac Research, South Tyrol.">
+<!-- FONTS: swap the names here AND in the --head / --body variables below to change typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 1. COLORS & FONTS: change these and the whole site follows ============ */
+:root{
+  --paper:#ECF1F0;      /* page background */
+  --ink:#0F2A35;        /* main text + sidebar */
+  --water:#2A6F8F;      /* links and accents */
+  --line:#BFD0D4;       /* thin dividers */
+  --mute:#58737C;       /* secondary text */
+  --head:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Literata',Georgia,serif;
+  --side:340px;         /* sidebar width on desktop */
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.05rem/1.7 var(--body);display:grid;grid-template-columns:var(--side) 1fr}
+a{color:var(--water);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+
+/* ============ Sidebar ============ */
+aside{position:sticky;top:0;height:100vh;background:var(--ink);color:#E6EFEE;padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1.2rem;overflow:hidden}
+#contours{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+aside>*:not(svg){position:relative;z-index:1}
+.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #E6EFEE33}
+h1{font:800 2.5rem/1.05 var(--head);letter-spacing:-.02em}
+.role{font-size:.98rem;color:#B9D3DB}
+nav{display:flex;flex-direction:column;gap:.35rem;margin-top:auto}
+nav a{color:#E6EFEE;text-decoration:none;font:500 1rem var(--head);padding:.15rem 0;border-left:2px solid transparent;padding-left:.7rem}
+nav a:hover,nav a.on{border-left-color:#7FC4DE;color:#fff}
+.contact a{color:#B9D3DB;display:block;font-size:.92rem}
+
+/* ============ Main column ============ */
+main{padding:3.5rem clamp(1.5rem,6vw,5rem) 5rem;max-width:880px}
+section{margin-bottom:4rem}
+h2{font:700 1.7rem var(--head);letter-spacing:-.01em;padding-bottom:.5rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.lead{font-size:1.25rem;line-height:1.65}
+.entry{display:grid;grid-template-columns:150px 1fr;gap:0 1.5rem;margin-bottom:2rem}
+.when{font:500 .9rem var(--head);color:var(--mute);padding-top:.3rem}
+.entry h3{font:700 1.15rem var(--head)}
+.org{color:var(--water);font-style:italic;margin-bottom:.4rem}
+.entry ul{padding-left:1.1rem}
+.entry li{margin-bottom:.35rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tags span{border:1px solid var(--line);padding:.15rem .7rem;border-radius:99px;font-size:.92rem}
+.pub{margin-bottom:1rem}
+.plain li{margin:0 0 .7rem 1.1rem}
+dl{display:grid;grid-template-columns:150px 1fr;gap:.5rem 1.5rem}
+dt{font:500 .9rem var(--head);color:var(--mute)}
+@media(max-width:860px){
+  body{display:block}
+  aside{position:relative;height:auto;padding:2rem 1.5rem}
+  nav{flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.5rem}
+  nav a{border-left:0;padding-left:0}
+  .entry,dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside>
+  <svg id="contours" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <img class="photo" id="photo" alt="Portrait of Bhumi Gagnani">
+  <div><h1 id="name"></h1><p class="role" id="role"></p></div>
+  <div class="contact" id="contact"></div>
+  <nav id="nav" aria-label="Sections"></nav>
+</aside>
+
+<main id="main"></main>
+
+<script>
+/* =====================================================================
+   2. YOUR CONTENT: this is the ONLY part you need to edit for updates.
+   - Strings go inside "quotes". Keep the commas between items.
+   - To add a job: copy one { ... } block, paste it above/below, edit.
+   - To hide a whole section: delete its block or set the list to [].
+   - Basic HTML works inside text, e.g. <a href="...">link</a>, <b>bold</b>.
+   ===================================================================== */
+const SITE = {
+  name: "Bhumi Gagnani",
+  role: "Earth Observation researcher · Environmental engineer · South Tyrol, Italy",
+  photo: "photo.jpg",   // put your picture in the same folder with this name (or change it)
+
+  contact: [
+    { label: "gagnanibhumi99@gmail.com", href: "mailto:gagnanibhumi99@gmail.com" },
+    { label: "LinkedIn",  href: "https://www.linkedin.com/in/bhumi-gagnani-191a901b4/" },
+    { label: "GitHub",    href: "https://github.com/BhumiGagnani" }
+  ],
+
+  about: "I turn climate and satellite data into answers about floods, droughts and extreme rain. I came to Earth observation from the other side of the problem: I ran an industrial wastewater plant treating 100 million litres a day in India, then moved to Europe to study hydrology and analyse 60 years of Alpine rainfall. I like building open, reusable tools, and communities around them. I'm looking for data-analysis work in research centres, NGOs and environmental consultancies.",
+
+  experience: [
+    { when: "Jul 2026 – now", title: "Junior Researcher", org: "Institute for Earth Observation, Eurac Research, Bolzano",
+      points: [
+        "Building openEO workflows and user-defined processes (Web Editor and Python client) that compute drought and flood risk indices from Sentinel-2 imagery.",
+        "Published on GitLab following FAIR principles. Results can be downloaded as raster or vector files, or explored as maps."
+      ]},
+    { when: "Oct 2026 – now", title: "Co-organizer", org: "PyLadies South Tyrol",
+      points: [
+        "Launching a local chapter of the global PyLadies community: website, logo, posters and the community itself.",
+        "Ran two workshops so far, at SFSCON 2026 and in-house at Eurac, covering Python basics and Advent of Code, and bringing Python to R users."
+      ]},
+    { when: "Sep 2025 – Jun 2026", title: "Environmental Data Analyst (Intern)", org: "Center for Climate Change and Transformation, Eurac Research, Bolzano",
+      points: [
+        "Analysed an Alpine-wide dataset of high-impact rainfall events spanning 60+ years with Python and statistics, mapping how they changed in space and time.",
+        "Linked fatalities and population exposure to rainfall-driven floods to find cross-border vulnerability hotspots for regional resilience planning."
+      ]},
+    { when: "Sep 2024 – Aug 2025", title: "Student Research Assistant", org: "TU Dresden, Germany",
+      points: [
+        "Helped turn hydrogeology teaching material into Streamlit apps and cleaned up the Jupyter notebooks and GitHub repositories used by 100+ students. Presented at EGU General Assembly 2025.",
+        "Wrote a Python translation script (about 80% accuracy) that cut the effort of localizing the question bank for international students.",
+        "Maintained multilingual dictionaries and documentation for consistent terminology across materials."
+      ]},
+    { when: "Dec 2024 – Feb 2025", title: "Student Research Assistant", org: "Max Planck Institute for Biogeochemistry, Jena, Germany",
+      points: [
+        "Processed and visualised long-term lake and river water-storage data across regions with Python.",
+        "Produced time-series plots of seasonal and spatial variability to support early trend analysis for global water modelling."
+      ]},
+    { when: "Nov 2021 – Jun 2023", title: "Environmental Engineer", org: "NTIEM, Ahmedabad, India",
+      points: [
+        "Responsible for compliance and day-to-day operation of a plant treating 100 million litres of industrial wastewater daily from 130+ SMEs, including water-quality analysis and regulatory reporting. Worked with IIT Bombay on upgrade planning.",
+        "Main contact for pollution control boards, member industries, vendors and enforcement agencies on permits and compliance proceedings.",
+        "Coordinated procurement and service contracts for effluent treatment, sludge disposal and waste management, and supported the legal-technical documentation."
+      ]}
+  ],
+
+  publications: [
+    "Lemus-Canovas, M., Brunner, M. I., <b>Gagnani, B.</b>, Pittore, M., Zebisch, M., &amp; Crespi, A. (2026). Spatio-temporal patterns and drivers of high-impact precipitation events in the European Alps (1961–2022). <i>Water Resources Research</i>, 62(6). <a href='https://doi.org/10.1029/2025wr042165'>doi:10.1029/2025wr042165</a>",
+    "<b>Gagnani, B.</b>, Lemus-Canovas, M., &amp; Crespi, A. (2026). Understanding the observed changes in high-impact precipitation events across the European Alps. <i>EGU General Assembly</i>. <a href='https://doi.org/10.5194/egusphere-egu26-1064'>doi:10.5194/egusphere-egu26-1064</a>"
+  ],
+
+  talks: [
+    "Poster, <a href='https://www.egu26.eu/EGU26-1064.html'>EGU General Assembly 2026</a>",
+    "Talk, <a href='https://files.sisclima.it/sisc2026_programme.pdf'>Italian Society for Climate Sciences (SISC) Annual Conference 2026</a>"
+  ],
+
+  projects: [
+    { title: "Medieval towns and rising seas", meta: "TU Graz & University of Arizona, Future Water Seminar 2025 (ranked 1st)",
+      text: "Co-developed a community-focused adaptation plan for Atlantic coastal towns, combining sea-level rise, ageing water infrastructure and socio-economic constraints." },
+    { title: "HydroPod", meta: "Funded by SSIP, Government of Gujarat · Patent granted 2021",
+      text: "A compact soil-free farming system that grows food with treated municipal sewage, supporting water reuse and climate-resilient agriculture." }
+  ],
+
+  awards: [
+    "Runner-up, ScienceSlam.IT 2026: <a href='https://www.youtube.com/watch?v=hz3SFECGU-8'>“When the Alps get soaked”</a>, explaining with props how climate data improves weather forecasting",
+    "Co-designed a flood preparedness toolkit, Stanford Doerr Global Sustainability Challenge 2025",
+    "Organised World Environment Day 2023 for 200+ business owners",
+    "All India Rank 900, GATE Environmental Science &amp; Engineering 2021",
+    "Project representative, Student Startup &amp; Innovation Policy Gujarat, 2019",
+    "Marketing head and event management, Vox Populi Club, 2019–20"
+  ],
+
+  skills: [
+    "Python", "Environmental data analysis", "Sentinel-2 / openEO", "QGIS", "Power BI", "WEAP", "SWMM",
+    "GitHub Pages", "HTML", "Google Workspace", "Microsoft 365", "Video editing (OBS)",
+    "Life cycle assessment", "Circular economy", "Environmental impact assessment",
+    "ESG data", "Compliance", "Stakeholder coordination"
+  ],
+
+  education: [
+    { when: "Oct 2023 – Mar 2026", title: "M.Sc. Hydro Science and Engineering", org: "TU Dresden · grade 1.7" },
+    { when: "2017 – 2021", title: "B.E. Environmental Engineering", org: "L. D. College of Engineering · CGPA 8.67" },
+    { when: "2015 – 2017", title: "Higher Secondary Certificate", org: "T. & T. V. Higher Education School · 84%" }
+  ],
+
+  languages: { "English": "fluent", "German": "working level", "Hindi": "native", "Gujarati": "fluent", "Sindhi": "spoken" },
+  /* ↑ my guesses for levels: edit them freely */
+
+  interests: "Running, hiking, swimming, and sketching people and sunsets."
+  /* References are left out on purpose: public pages shouldn't list people's emails. Share them on request. */
+};
+
+/* =====================================================================
+   3. SECTION ORDER: reorder / remove lines to change what shows on the page.
+   Each line = [id, heading, function that builds it]
+   ===================================================================== */
+const entry = e => `<div class="entry"><div class="when">${e.when}</div><div><h3>${e.title}</h3><div class="org">${e.org}</div>${e.points?`<ul>${e.points.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}</div></div>`;
+const list  = a => `<ul class="plain">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+
+const SECTIONS = [
+  ["about",       "About",         s => `<p class="lead">${s.about}</p>`],
+  ["experience",  "Experience",    s => s.experience.map(entry).join("")],
+  ["projects",    "Projects",      s => s.projects.map(p=>`<div class="entry"><div class="when">${p.meta.split(" · ")[0]}</div><div><h3>${p.title}</h3><div class="org">${p.meta.split(" · ")[1]||""}</div><p>${p.text}</p></div></div>`).join("")],
+  ["publications","Publications & talks", s => list(s.publications) + list(s.talks)],
+  ["awards",      "Awards & activities",  s => list(s.awards)],
+  ["skills",      "Skills",        s => `<div class="tags">${s.skills.map(x=>`<span>${x}</span>`).join("")}</div>`],
+  ["education",   "Education",     s => s.education.map(entry).join("")],
+  ["more",        "Languages & interests", s => `<dl>${Object.entries(s.languages).map(([k,v])=>`<dt>${v}</dt><dd>${k}</dd>`).join("")}<dt>outside work</dt><dd>${s.interests}</dd></dl>`]
+];
+
+/* ============ Rendering (no need to edit below) ============ */
+document.getElementById("name").textContent = SITE.name;
+document.getElementById("role").textContent = SITE.role;
+const ph = document.getElementById("photo"); ph.src = SITE.photo; ph.onerror = () => ph.remove();
+document.getElementById("contact").innerHTML = SITE.contact.map(c=>`<a href="${c.href}">${c.label}</a>`).join("");
+document.getElementById("nav").innerHTML = SECTIONS.map(([id,h])=>`<a href="#${id}">${h}</a>`).join("");
+document.getElementById("main").innerHTML = SECTIONS.map(([id,h,f])=>`<section id="${id}"><h2>${h}</h2>${f(SITE)}</section>`).join("");
+
+/* Highlight current section in the nav */
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+
+/* Topographic contour lines in the sidebar.
+   CUSTOMIZE: RINGS = how many lines, WOBBLE = how rugged the terrain looks, SEED = change for a different landscape */
+(function(){
+  const RINGS=22, WOBBLE=.16, SEED=7, svg=document.getElementById("contours");
+  svg.setAttribute("viewBox","0 0 340 800");
+  let d="";
+  for(let i=1;i<=RINGS;i++){
+    const r=i*17, pts=[];
+    for(let k=0;k<=90;k++){
+      const a=k/90*Math.PI*2;
+      const w=1+WOBBLE*Math.sin(3*a+i*.35+SEED)+WOBBLE*.5*Math.sin(5*a-i*.2+SEED*2)+.05*Math.sin(9*a+i);
+      pts.push((260+Math.cos(a)*r*w*.9).toFixed(1)+","+(620+Math.sin(a)*r*w*1.5).toFixed(1));
+    }
+    d+=`<path d="M${pts.join("L")}Z" fill="none" stroke="#7FC4DE" stroke-opacity="${i%5===0?.35:.15}" stroke-width="${i%5===0?1.4:.8}"/>`;
+  }
+  svg.innerHTML=d;
+})();
+</script>
+</body>
+</html>
