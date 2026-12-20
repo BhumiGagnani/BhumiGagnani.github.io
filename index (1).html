@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhumi Gagnani | Earth Observation, Water & Climate Data</title>
+<meta name="description" content="Bhumi Gagnani: environmental engineer and Junior Researcher in Earth Observation at Eurac Research, working on Alpine extreme rainfall, flood and drought risk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. LOOK: colors, fonts, width. Change here, whole site follows ===== */
+:root{
+  --ground:#F2F6F4;   /* page background */
+  --ink:#10302B;      /* text */
+  --link:#2F3FD6;     /* links + rain bars */
+  --rule:#CBD8D3;     /* thin lines */
+  --soft:#E1EBE7;     /* light panels */
+  --mute:#5A726C;     /* secondary text */
+  --head:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+  --col:760px;        /* reading width */
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font:400 1.08rem/1.7 var(--body)}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 1.5rem}
+
+/* rain bars hanging from the top = a hyetograph (rainfall chart) */
+#rain{display:block;width:100%;height:90px}
+header{padding:2rem 0 1rem}
+.top{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+#photo{width:132px;height:132px;border-radius:50% 50% 50% 8%;object-fit:cover}
+h1{font:800 clamp(2.4rem,7vw,3.8rem)/1 var(--head);letter-spacing:-.03em}
+.aka{color:var(--mute);margin-top:.3rem}
+.headline{font:700 clamp(1.5rem,4vw,2.2rem)/1.2 var(--head);letter-spacing:-.015em;margin:1.8rem 0 1rem;max-width:20em}
+.sub{font-size:1.15rem;max-width:34em}
+.socials{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.socials a{border:1px solid var(--ink);color:var(--ink);text-decoration:none;padding:.25rem .9rem;border-radius:99px;font:500 .95rem var(--body)}
+.socials a:hover{background:var(--ink);color:var(--ground)}
+nav{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--rule);z-index:5;margin-top:1.5rem}
+nav .wrap{display:flex;gap:1.4rem;overflow-x:auto;padding-top:.7rem;padding-bottom:.7rem}
+nav a{color:var(--ink);text-decoration:none;font:600 .98rem var(--head);white-space:nowrap}
+nav a:hover{color:var(--link)}
+section{padding:3.2rem 0 .5rem}
+h2{font:800 2rem var(--head);letter-spacing:-.02em;margin-bottom:1.2rem}
+section p{margin-bottom:1rem}
+.note{color:var(--mute);font-size:.95rem}
+
+/* rows used for features, talks, work */
+.row{display:grid;grid-template-columns:110px 1fr;gap:.2rem 1.4rem;padding:1.1rem 0;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.date{font:600 .92rem var(--head);color:var(--mute);padding-top:.25rem}
+.row h3{font:700 1.15rem/1.35 var(--head)}
+.row h3 a{color:var(--ink)} .row h3 a:hover{color:var(--link)}
+.row p{margin:.2rem 0 0;font-size:1rem}
+.links{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-top:.4rem;font-size:.95rem}
+.group{font:700 1.1rem var(--head);margin:2rem 0 .5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips span{background:var(--soft);padding:.15rem .8rem;border-radius:99px;font-size:.95rem}
+footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg id="rain" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<header><div class="wrap">
+  <div class="top">
+    <img id="photo" alt="Portrait of Bhumi Gagnani">
+    <div><h1 id="name"></h1><p class="aka" id="aka"></p></div>
+  </div>
+  <p class="headline" id="headline"></p>
+  <p class="sub" id="sub"></p>
+  <div class="socials" id="socials"></div>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* =====================================================================
+   2. YOUR CONTENT. This is the only part you need to edit.
+   - Text goes inside "quotes". Keep the commas between items.
+   - To add an item: copy a whole { ... }, paste it next to the others, edit.
+   - To remove something: delete its { ... } block.
+   - Simple HTML works inside text: <a href="...">link</a>, <b>bold</b>, <i>italic</i>.
+   - Links: each item can have several links, shown as small links under it.
+   ===================================================================== */
+const SITE = {
+  name: "Bhumi Gagnani",
+  aka: "Junior Researcher · Earth Observation · Bolzano, South Tyrol",
+  photo: "photo.jpg",     // put your picture in the same folder under this name. If it's missing the photo just hides.
+
+  /* The fun headline + short intro under it */
+  headline: "I'm happiest when climate data, mountains and a good story collide.",
+  sub: "Environmental engineer turned Earth observation researcher. I turn decades of rainfall and satellite data into tools that help people prepare for floods and droughts.",
+
+  /* Buttons under the intro */
+  socials: [
+    { label: "ORCID",     href: "https://orcid.org/" },   // ← replace with YOUR link, e.g. https://orcid.org/0000-0000-0000-0000
+    { label: "Eurac profile", href: "https://www.eurac.edu/en/people/bhumi-ashkaran-gagnani" },
+    { label: "LinkedIn",  href: "https://www.linkedin.com/in/bhumi-gagnani-191a901b4/" },
+    { label: "GitHub",    href: "https://github.com/BhumiGagnani" },
+    { label: "Email",     href: "mailto:gagnanibhumi99@gmail.com" }
+  ],
+
+  /* ORCID auto-sync: paste your 16-digit iD (like "0000-0002-1825-0097") and the Research section
+     will load your ORCID works live, so new papers appear without editing this file.
+     Leave "" to just use the manual list in 'publications' below. */
+  orcidId: "",
+
+  /* ---------- About: each string is one paragraph ---------- */
+  about: [
+    "Hi, I'm Bhumi. I started out in the unglamorous, important end of water: running compliance at an industrial wastewater plant in Ahmedabad that treats 100 million litres a day for more than 130 factories. That's where I learned that good environmental work is half engineering and half getting many different people to agree.",
+    "Then I moved to Europe, finished a master's in Hydro Science and Engineering at TU Dresden, and followed the rain to the Alps. I spent a year at Eurac Research digging through 60+ years of Alpine-wide extreme precipitation, and now I'm a Junior Researcher at the Institute for Earth Observation, building open workflows that turn Sentinel-2 imagery into drought and flood risk indices.",
+    "My takeaway so far: climate data only matters once people can read it. So I build open tools, give talks, and once took a science-slam stage with props to explain why the Alps get soaked.",
+    "Outside the lab I'm a community organiser at heart. I'm co-founding PyLadies South Tyrol, and I'm usually running, hiking, swimming or sketching sunsets. Three things that come naturally: problem-solving (not just with AI), organising people and systems, and explaining data to non-experts.",
+    "Always up for new ideas and collaborations, so <a href='mailto:gagnanibhumi99@gmail.com'>say hello</a>."
+  ],
+
+  /* ---------- Research: papers, posters, data ---------- */
+  publications: [
+    { date: "2026", title: "Spatio-temporal patterns and drivers of high-impact precipitation events in the European Alps (1961–2022)",
+      text: "Water Resources Research, with Lemus-Canovas, Brunner, Pittore, Zebisch and Crespi.",
+      links: [ ["Paper (DOI)", "https://doi.org/10.1029/2025WR042165"],
+               ["Open-access record at unibz", "https://bia.unibz.it/esploro/outputs/journalArticle/Spatio-Temporal-Patterns-and-Drivers-of-High-Impact/991007436721301241"],
+               ["HIPE dataset (Zenodo)", "https://doi.org/10.5281/zenodo.17047822"] ] },
+    { date: "May 2026", title: "Understanding the observed changes in High-Impact Precipitation Events across the European Alps",
+      text: "Poster at the EGU General Assembly 2026, Vienna, with Lemus i Cánovas and Crespi.",
+      links: [ ["EGU abstract", "https://meetingorganizer.copernicus.org/EGU26/EGU26-1064.html"],
+               ["Supplement (PDF)", "https://presentations.copernicus.org/EGU26/EGU26-1064_supplement.pdf"],
+               ["Eurac Research record", "https://hdl.handle.net/10863/54776"],
+               ["Eurac news", "https://www.eurac.edu/en/news/center-for-climate-change-and-transformation/cdr-at-egu-2026-presentations-sessions-and-contributions"] ] },
+    { date: "2026", title: "Italian Society for Climate Sciences (SISC) Annual Conference",
+      text: "Presentation of the Alpine rainfall work.",
+      links: [ ["Programme (PDF)", "https://files.sisclima.it/sisc2026_programme.pdf"] ] },
+    { date: "2025", title: "Digital hydrogeology learning tools",
+      text: "Presented at EGU General Assembly 2025, Vienna: Streamlit apps and cleaned-up notebooks used by 100+ students at TU Dresden.",
+      links: [] }
+  ],
+
+  /* ---------- Talks, features & community: places I appear on other websites ---------- */
+  features: [
+    { date: "2026", title: "Eurac Research: researcher profile",
+      text: "My official profile at the Institute for Earth Observation.",
+      links: [ ["Read it on eurac.edu", "https://www.eurac.edu/en/people/bhumi-ashkaran-gagnani"] ] },
+    { date: "2026", title: "ScienceSlam.IT: runner-up",
+      text: "“When the Alps get soaked”: explaining how climate data analysis improves weather forecasting, using storytelling and props.",
+      links: [ ["Watch the talk", "https://www.youtube.com/watch?v=hz3SFECGU-8"], ["ScienceSlam.IT", "https://www.scienceslam.it/en"] ] },
+    { date: "Nov 2026", title: "SFSCON 2026: Open Source, Open Doors",
+      text: "An invitation to start PyLadies South Tyrol, with a first chapter meeting afterwards.",
+      links: [ ["Talk page", "https://www.sfscon.it/talks/open-source-open-doors-building-inclusive-communities-with-python/"], ["PyLadies", "https://pyladies.com"] ] },
+    { date: "2025", title: "Stanford Doerr Global Sustainability Challenge",
+      text: "Co-designed a flood preparedness toolkit.", links: [] },
+    { date: "2025", title: "Future Water Seminar, TU Graz & University of Arizona: 1st rank",
+      text: "A community-focused adaptation plan for medieval Atlantic coastal towns facing sea-level rise.", links: [] },
+    { date: "2021", title: "HydroPod: patent granted",
+      text: "Soil-free farming with treated municipal sewage, funded by the Student Startup & Innovation Policy, Government of Gujarat.", links: [] }
+  ],
+
+  /* ---------- Work ---------- */
+  work: [
+    { date: "2026 – now", title: "Junior Researcher, Institute for Earth Observation", org: "Eurac Research", href: "https://www.eurac.edu/en/institutes-centers",
+      text: "Building openEO workflows and user-defined processes that compute drought and flood risk indices from Sentinel-2 data. Open on GitLab (FAIR), with results as raster, vector or map." },
+    { date: "2026 – now", title: "Co-organizer, PyLadies South Tyrol", org: "PyLadies", href: "https://pyladies.com",
+      text: "Launching the local chapter: website, logo, posters and two workshops so far (SFSCON 2026 and in-house at Eurac)." },
+    { date: "2025 – 2026", title: "Environmental Data Analyst (intern), Center for Climate Change and Transformation", org: "Eurac Research", href: "https://www.eurac.edu/en/institutes-centers",
+      text: "Analysed Alpine-wide high-impact rainfall events and linked them to fatalities and exposure to find cross-border vulnerability hotspots." },
+    { date: "2024 – 2025", title: "Student Research Assistant", org: "TU Dresden", href: "https://tu-dresden.de",
+      text: "Open hydrogeology teaching tools, Streamlit apps, and a Python translation script (~80% accuracy) for multilingual question banks." },
+    { date: "2024 – 2025", title: "Student Research Assistant", org: "Max Planck Institute for Biogeochemistry", href: "https://www.bgc-jena.mpg.de",
+      text: "Long-term lake and river water-storage analysis and time-series visualisation for global water modelling." },
+    { date: "2021 – 2023", title: "Environmental Engineer", org: "NTIEM, Ahmedabad", href: "",
+      text: "Compliance, operations and stakeholder coordination for a 100 MLD industrial wastewater treatment plant serving 130+ SMEs." }
+  ],
+
+  skills: ["Python", "openEO & Sentinel-2", "Climate & precipitation analysis", "QGIS", "Power BI", "WEAP", "SWMM",
+           "Streamlit", "GitHub", "Life cycle assessment", "Environmental impact assessment", "ESG data", "Science communication"],
+  languages: "English, German, Hindi (native), Gujarati, Sindhi",
+
+  contactLine: "Open to research collaborations, data-analysis roles and speaking invitations. Write to me at <a href='mailto:gagnanibhumi99@gmail.com'>gagnanibhumi99@gmail.com</a>."
+};
+
+/* =====================================================================
+   3. SECTIONS: order of this list = order on the page.
+   Delete a line to hide a section; reorder lines to move it.
+   ===================================================================== */
+const link = ([t,h]) => `<a href="${h}">${t}</a>`;
+const row = r => `<div class="row"><div class="date">${r.date}</div><div><h3>${r.href?`<a href="${r.href}">${r.title}</a>`:r.title}</h3>${r.org?`<p class="note">${r.org}</p>`:""}${r.text?`<p>${r.text}</p>`:""}${r.links&&r.links.length?`<div class="links">${r.links.map(link).join("")}</div>`:""}</div></div>`;
+
+const SECTIONS = [
+  ["about", "About", s => s.about.map(p=>`<p>${p}</p>`).join("")],
+  ["research", "Research", s => `<div id="pubs">${s.publications.map(row).join("")}</div><p class="note" id="orcidNote"></p>`],
+  ["elsewhere", "Talks & features", s => s.features.map(row).join("")],
+  ["work", "Work", s => s.work.map(row).join("")],
+  ["toolbox", "Toolbox", s => `<div class="chips">${s.skills.map(x=>`<span>${x}</span>`).join("")}</div><p class="note" style="margin-top:1rem">Languages: ${s.languages}</p>`],
+  ["contact", "Contact", s => `<p>${s.contactLine}</p>`]
+];
+
+/* ===== Rendering (no need to edit below, except the rain settings) ===== */
+const $=id=>document.getElementById(id);
+$("name").textContent=SITE.name; $("aka").textContent=SITE.aka;
+$("headline").textContent=SITE.headline; $("sub").textContent=SITE.sub;
+const ph=$("photo"); ph.src=SITE.photo; ph.onerror=()=>ph.remove();
+$("socials").innerHTML=SITE.socials.map(s=>`<a href="${s.href}">${s.label}</a>`).join("");
+$("nav").innerHTML=SECTIONS.map(([id,h])=>`<a href="#${id}">${h}</a>`).join("");
+$("main").innerHTML=SECTIONS.map(([id,h,f])=>`<section id="${id}"><h2>${h}</h2>${f(SITE)}</section>`).join("");
+$("foot").innerHTML=`© ${new Date().getFullYear()} ${SITE.name}`;
+document.title=`${SITE.name} | Earth Observation, Water & Climate Data`;
+
+/* Live ORCID sync (only runs if SITE.orcidId is set). Falls back silently to the manual list. */
+if(SITE.orcidId){
+  fetch(`https://pub.orcid.org/v3.0/${SITE.orcidId}/works`,{headers:{Accept:"application/json"}})
+   .then(r=>r.json()).then(d=>{
+     const items=(d.group||[]).map(g=>g["work-summary"][0]).map(w=>{
+       const doi=((w["external-ids"]||{})["external-id"]||[]).find(e=>e["external-id-type"]==="doi");
+       return {date:(w["publication-date"]&&w["publication-date"].year&&w["publication-date"].year.value)||"",
+               title:w.title.title.value, text:(w["journal-title"]&&w["journal-title"].value)||"",
+               links: doi?[["DOI","https://doi.org/"+doi["external-id-value"]]]:[]};
+     }).sort((a,b)=>b.date-a.date);
+     if(items.length){ $("pubs").innerHTML=items.map(row).join("");
+       $("orcidNote").innerHTML=`Loaded live from <a href="https://orcid.org/${SITE.orcidId}">my ORCID record</a>.`; }
+   }).catch(()=>{});
+}
+
+/* Rain bars at the top (a hyetograph). CUSTOMIZE: BARS = how many, SEED = different "storm". */
+(function(){
+  const BARS=64, SEED=11, svg=$("rain"); svg.setAttribute("viewBox",`0 0 ${BARS*10} 90`);
+  let s=SEED, rnd=()=>(s=(s*9301+49297)%233280)/233280, out="";
+  for(let i=0;i<BARS;i++){
+    const storm=Math.exp(-Math.pow((i-BARS*.62)/(BARS*.16),2)); // one big storm, a few light showers
+    const h=Math.max(0,(storm*70+rnd()*22)*(rnd()>.25?1:.2));
+    out+=`<rect x="${i*10+1}" y="0" width="8" height="${h.toFixed(1)}" fill="var(--link)" opacity="${(.25+storm*.6).toFixed(2)}"/>`;
+  }
+  svg.innerHTML=out;
+})();
+</script>
+</body>
+</html>
