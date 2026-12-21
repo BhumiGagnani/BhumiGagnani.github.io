@@ -1,257 +1,244 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhumi Gagnani | Climate risk, rainfall & Earth observation</title>
-<meta name="description" content="Bhumi Gagnani: environmental engineer and Earth observation researcher at Eurac Research. Extreme rainfall, flood and drought risk in the Alps.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Bhumi Gagnani</title>
+<!-- UPLOAD THESE to the repository (same names, same places):
+     video.mp4                 background video of the first screen (under 100 MB; aim for under 20 MB)
+     images/profile.jpg        round photo in the middle of the ring
+     images/history.jpg        childhood photo
+     images/field.jpg          on-field photo
+     images/research.jpg       research / PyLadies photo
+     images/recognition.jpg    stage photo
+     images/magic.jpg          anything fun -->
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* ===== 1. LOOK: change colors / fonts / width here ===== */
-:root{
-  --bg:#0D0F11;       /* page background (near black) */
-  --bg2:#181B1E;      /* panels (dark grey) */
-  --ink:#E8ECEE;      /* main text */
-  --mute:#8E999F;     /* secondary text */
-  --rule:#2A2F33;     /* thin lines */
-  --head:'Figtree',system-ui,sans-serif;
-  --body:'Hanken Grotesk',system-ui,sans-serif;
-  --col:860px;
-}
-*{box-sizing:border-box;margin:0}
+:root{--bg:#c5c9c1;--paper:#eceee9;--ink:#121617;--teal:#3f6468;--water:#2f6fa3}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:200 1.08rem/1.7 var(--body)}
-a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.wrap{max-width:var(--col);margin:0 auto;padding:0 1.5rem;position:relative}
-
-/* ---- hero: clouds + a little rain + globe ---- */
-.hero{position:relative;overflow:hidden;padding:3rem 0 4.5rem;min-height:88vh;display:flex;align-items:center;background:linear-gradient(#171A1D,var(--bg))}
-.cloud{position:absolute;border-radius:50%;background:rgba(200,210,220,.11);filter:blur(55px);animation:drift 80s ease-in-out infinite alternate}
-.c1{width:520px;height:170px;top:6%;left:-8%} .c2{width:640px;height:210px;top:18%;right:-12%;animation-duration:110s}
-.c3{width:420px;height:140px;top:52%;left:30%;animation-duration:95s;opacity:.7} .c4{width:360px;height:120px;top:2%;left:48%;animation-duration:70s}
-@keyframes drift{to{transform:translateX(90px)}}
-#rain{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{z-index:2;width:100%}
-.who{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
-#photo{width:108px;height:108px;border-radius:10%;object-fit:cover;border:2px solid var(--blue)}
-.hi{color:var(--mute);font-size:1rem}
-h1{font:300 clamp(2.6rem,8vw,5.4rem)/.98 var(--head);letter-spacing:-.03em}
-.headline{font:250 clamp(1.3rem,3.2vw,1.9rem)/1.3 var(--head);margin:1.5rem 0 1rem;max-width:23em}
-.headline em{color:var(--blue);font-style:normal}
-.sub{max-width:36em;color:#C3CCD1;font-size:1.12rem}
-.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
-.btns a{padding:.4rem 1.1rem;border-radius:99px;border:1px solid #475056;color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem;background:#0D0F1199;backdrop-filter:blur(4px)}
-.btns a:first-child{background:var(--blue);border-color:var(--blue);color:#06121F}
-.btns a:hover{border-color:var(--blue)}
-
-nav{position:sticky;top:0;z-index:9;background:#0D0F11E6;backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;gap:1.5rem;overflow-x:auto;padding-top:.75rem;padding-bottom:.75rem}
-nav a{color:var(--ink);text-decoration:none;font:300 .95rem var(--head);white-space:nowrap}
-nav a:hover{color:var(--blue)}
-
-section{padding:4.5rem 0 0}
-.num{font:300 .9rem var(--head);color:var(--blue);letter-spacing:.08em}
-h2{font:350 clamp(1.8rem,4vw,2.6rem) var(--head);letter-spacing:-.02em;margin:.2rem 0 1.4rem}
-.p{max-width:42em;margin-bottom:1.1rem}
-.tldr{font:300 1.35rem/1.45 var(--head);max-width:28em;margin-bottom:1.6rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:2rem 0}
-.stats div{background:var(--bg2);padding:1.1rem 1.2rem}
-.stats b{display:block;font:400 1.9rem var(--head);color:var(--blue)}
-.stats span{font-size:.92rem;color:var(--mute);line-height:1.4;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.chips span{border:1px solid var(--rule);background:var(--bg2);padding:.15rem .85rem;border-radius:99px;font-size:.95rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
-.card{background:var(--bg2);border:1px solid var(--rule);padding:1.3rem;border-radius:6px}
-.card h3{font:700 1.15rem var(--head);margin-bottom:.4rem}
-.card p{font-size:1rem;color:#C3CCD1}
-
-.row{display:grid;grid-template-columns:120px 1fr;gap:.2rem 1.6rem;padding:1.2rem 0;border-top:1px solid var(--rule)}
-.row:last-child{border-bottom:1px solid var(--rule)}
-.date{font:600 .9rem var(--head);color:var(--mute);padding-top:.3rem}
-.row h3{font:700 1.15rem/1.35 var(--head)} .row h3 a{color:var(--ink);text-decoration:none} .row h3 a:hover{color:var(--blue)}
-.row p{font-size:1rem;margin-top:.25rem;color:#C3CCD1} .row p.o{color:var(--mute);font-size:.92rem}
-.links{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin-top:.5rem;font-size:.95rem}
-.note{color:var(--mute);font-size:.92rem;margin-top:.8rem}
-.two{display:flex;gap:2rem;flex-wrap:wrap;align-items:center}
-.two>div{flex:1 1 240px}.two b{font:700 1.4rem var(--head);display:block}.two small{color:var(--mute)}
-.arrow{font-size:2rem;color:var(--blue);flex:0 0 auto!important}
-footer{padding:5rem 0 3rem;color:var(--mute);font-size:.92rem}
-@media(max-width:640px){.row{grid-template-columns:1fr}.globe{width:300px;right:-120px;opacity:.4}}
-@media(prefers-reduced-motion:reduce){.cloud{animation:none}html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",sans-serif}
+h1,h2,h3{font-family:"Libre Caslon Text",serif;line-height:1.25}
+a{color:#174f7c}
+.hero{position:relative;min-height:100svh;display:grid;place-content:center;text-align:center;padding:24px;color:#fff;background:#26383b;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:rgba(10,20,22,.55)}
+.hero>div{position:relative;z-index:1;max-width:680px}
+h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:16px}
+.hero p{font-size:1.15rem}
+.pill,nav button{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:40px;padding:9px 18px;font:600 .95rem "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none}
+.hero .pill{margin-top:24px;border-color:#fff}
+.intro{text-align:center;padding:48px 16px 8px}
+.ring{position:relative;width:min(330px,90vw);aspect-ratio:1;margin:auto}
+.ring svg{position:absolute;inset:0;animation:spin 40s linear infinite}
+.ring text{font:600 12.5px "Source Sans 3",sans-serif;fill:var(--ink)}
+.photo{position:absolute;inset:14%;border-radius:50%;overflow:hidden;background:var(--paper);display:grid;place-content:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drops{height:110px;position:relative;width:220px;margin:auto;overflow:hidden}
+.drops i{position:absolute;top:-20px;font-style:normal;font-size:12px;color:var(--water);animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(135px);opacity:.2}}
+.rim{width:min(580px,96%);height:30px;margin:auto;border:3px solid var(--teal);border-radius:50%}
+.funnel{width:min(580px,96%);margin:-15px auto 0;background:rgba(63,100,104,.28);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);padding:28px 0 20px}
+pre{width:74%;max-width:370px;margin:auto;text-align:left;background:var(--ink);color:#dfeee9;border-radius:8px;padding:12px;font:11.5px/1.6 ui-monospace,monospace;overflow-x:auto;min-height:232px}
+.spout{width:70px;height:36px;margin:auto;background:rgba(63,100,104,.28)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:calc(100svh - 120px);min-height:420px;scrollbar-width:none}
+.panel{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:24px 16px 60px}
+.wrap{max-width:720px;margin:auto}
+h2{font-size:1.7rem;margin-bottom:16px}
+h3{font-size:1.1rem;margin-top:28px}
+.when{color:#2f4a4d;font-weight:600}
+ul{padding-left:20px}
+li{margin-top:6px}
+.shot{float:right;width:220px;max-width:42%;margin:0 0 16px 20px;border-radius:12px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 16px}
+footer a{color:#a9d4f0;margin:0 8px}
+.chev{font:700 2rem serif;color:#7fa3a7}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
-  <canvas id="rain" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="who"><img id="photo" alt="Portrait of Bhumi Gagnani"><span class="hi" id="aka"></span></div>
-    <h1 id="name"></h1>
-    <p class="headline" id="headline"></p>
-    <p class="sub" id="sub"></p>
-    <div class="btns" id="btns"></div>
+  <video src="video.mp4" autoplay muted loop playsinline></video>
+  <div>
+    <h1>Bhumi Gagnani</h1>
+    <p>I’m at my happiest when I can simplify the most complex-looking data, make quantified climate change easy to understand, help shape mitigation and adaptation measures, and hear different perspectives.</p>
+    <a class="pill" href="#me">Pour in the data</a>
   </div>
 </header>
-<nav><div class="wrap" id="nav"></div></nav>
-<main class="wrap" id="main"></main>
-<footer><div class="wrap" id="foot"></div></footer>
+
+<section class="intro" id="me">
+  <div class="ring">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Environmental engineer, researcher, data analyst, Earth observation science">
+      <path id="c" fill="none" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/>
+      <text><textPath href="#c" textLength="825">Environmental engineer  •  Researcher  •  Data analyst  •  Earth observation science  •</textPath></text>
+    </svg>
+    <div class="photo"><span>Photo</span><img src="images/profile.jpg" alt="Bhumi Gagnani" onerror="this.remove()"></div>
+  </div>
+  <div class="drops" aria-hidden="true"></div>
+  <div class="rim"></div>
+  <div class="funnel"><pre aria-label="Python code creating the five sections"><code id="code"></code></pre></div>
+  <div class="spout"></div>
+</section>
+
+<nav role="tablist">
+  <button role="tab">History</button>
+  <button role="tab">On-field experience</button>
+  <button role="tab">Research analyst</button>
+  <button role="tab">Public recognition</button>
+  <button role="tab">Magic tricks learnt</button>
+</nav>
+
+<main class="track">
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/history.jpg" alt="Bhumi as a child" onerror="this.remove()">
+  <h2>History</h2>
+  <p>An environmental engineer from India who has worked from treatment plant to satellite data, across India, Germany and Italy.</p>
+  <h3>MSc Hydro Science and Engineering, grade 1.7</h3>
+  <p class="when">TU Dresden, Germany, 2023 to 2026</p>
+  <h3>BE Environmental Engineering, 8.67</h3>
+  <p class="when">L. D. College of Engineering, India, 2017 to 2021</p>
+  <h3>Higher Secondary Certificate, 84%</h3>
+  <p class="when">T. &amp; T. V. Higher Education School, 2015 to 2017</p>
+  <h3>HydroPod: hydroponics from domestic wastewater</h3>
+  <p>A compact soil-less farming system using treated sewage. Funded by Gujarat’s Student Startup and Innovation Policy; patent granted 2021.</p>
+  <h3>Medieval towns facing sea level rise</h3>
+  <p>First rank, Future Water Seminar 2025 (TU Graz and University of Arizona). Co-developed an adaptation strategy for Atlantic coastal towns covering sea level rise, ageing water infrastructure and socio-economic limits.</p>
+</div></section>
+
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/field.jpg" alt="Bhumi on site" onerror="this.remove()">
+  <h2>On-field experience</h2>
+  <h3>Environmental Engineer, NTIEM, Ahmedabad</h3>
+  <p class="when">November 2021 to June 2023</p>
+  <ul>
+    <li>Ran compliance and end-to-end operations for a plant treating 100 million litres of industrial wastewater a day from over 130 small and medium enterprises.</li>
+    <li>Led water quality analysis and regulatory reporting, working with IIT Mumbai on upgrade planning.</li>
+    <li>Key liaison with pollution control boards, member industries, vendors and enforcement agencies on permits and compliance.</li>
+    <li>Coordinated contracts for effluent treatment, sludge disposal and waste management, and supported techno-legal documentation.</li>
+  </ul>
+  <p><a href="mailto:gagnanibhumi99@gmail.com">Talk to me about compliance and operations</a></p>
+</div></section>
+
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/research.jpg" alt="Bhumi at work" onerror="this.remove()">
+  <h2>Research analyst</h2>
+  <h3>Junior Researcher, Eurac Research, Earth Observation</h3>
+  <p class="when">July 2026 to present, Bolzano</p>
+  <p>Building openEO workflows and user-defined processes (Web Editor and Python client) for drought and flood risk indices from Sentinel-2 data. Published on GitLab for FAIR use, with raster, vector and map outputs.</p>
+  <!-- add your GitLab project link here -->
+  <p><a href="https://www.eurac.edu/en/people/bhumi-ashkaran-gagnani">My Eurac profile</a></p>
+  <h3>Environmental Data Analyst intern, Eurac Research</h3>
+  <p class="when">September 2025 to June 2026</p>
+  <p>Analysed 60+ years of Alpine-wide high-impact rainfall events in Python. Cross-referenced flood events with fatalities and population exposure to find cross-border vulnerability hotspots for resilience planning.</p>
+  <h3>Research Assistant, TU Dresden</h3>
+  <p class="when">September 2024 to August 2025</p>
+  <ul>
+    <li>Helped build a Streamlit app and restructured Jupyter and GitHub hydrogeology material used by 100+ students; presented at EGU 2025.</li>
+    <li>Wrote a Python translation script (80% accuracy) for the question bank, and worked on multilingual dictionaries and documentation.</li>
+  </ul>
+  <h3>Research Assistant, Max Planck Institute for Biogeochemistry</h3>
+  <p class="when">December 2024 to February 2025, Jena</p>
+  <p>Processed and plotted long-term lake and river water storage data to explore seasonal and regional trends for global water modelling.</p>
+</div></section>
+
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/recognition.jpg" alt="Bhumi on stage" onerror="this.remove()">
+  <h2>Public recognition</h2>
+  <h3>Publications</h3>
+  <ul>
+    <li>Lemus-Canovas, M., Brunner, M. I., <b>Gagnani, B.</b>, Pittore, M., Zebisch, M., &amp; Crespi, A. (2026). Spatio-temporal patterns and drivers of high-impact precipitation events in the European Alps (1961–2022). <i>Water Resources Research, 62</i>(6). <a href="https://doi.org/10.1029/2025wr042165">Read the paper</a></li>
+    <li><b>Gagnani, B.</b>, Lemus i Cánovas, M., &amp; Crespi, A. (2026). Understanding the observed changes in high-impact precipitation events across the European Alps. EGU General Assembly. <a href="https://meetingorganizer.copernicus.org/EGU26/EGU26-1064.html">Read the abstract (poster)</a></li>
+  </ul>
+  <h3>Talks and stage</h3>
+  <ul>
+    <li>Italian Society for Climate Sciences (SISC) conference 2026. <a href="https://files.sisclima.it/sisc2026_programme.pdf">Programme</a></li>
+    <li>Runner-up, ScienceSlam.IT 2026, “When the Alps get soaked”. <a href="https://www.youtube.com/watch?v=hz3SFECGU-8">Watch on YouTube</a></li>
+    <li>Co-organiser, PyLadies South Tyrol (since October 2026): website, logo, posters and two workshops so far. <a href="https://www.sfscon.it/talks/open-source-open-doors-building-inclusive-communities-with-python/">SFSCON talk</a></li>
+  </ul>
+  <h3>Awards and activities</h3>
+  <ul>
+    <li>Co-designed a flood preparedness toolkit, Stanford Doerr Global Sustainability Challenge, 2025.</li>
+    <li>Organised a World Environment Day event for 200+ business owners, 2023.</li>
+    <li>All India Rank 900, Graduate Aptitude Test in Engineering, 2021.</li>
+    <li>Project representative, Student Startup and Innovation Policy Gujarat, 2019.</li>
+    <li>Marketing and events head, Vox Populi college club, 2019 to 2020.</li>
+  </ul>
+</div></section>
+
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/magic.jpg" alt="" onerror="this.remove()">
+  <h2>Magic tricks learnt</h2>
+  <h3>Skills</h3>
+  <p>Climate and environmental data analysis, qualitative and quantitative reporting, environmental and safety compliance, environmental impact assessment, ESG data collection and analysis, life cycle assessment, circular economy, stakeholder coordination, teamwork and hands-on problem solving.</p>
+  <h3>Tools</h3>
+  <p>Python, openEO, Streamlit, Jupyter, Power BI, QGIS, WEAP, SWMM, HTML, GitHub Pages, Google Workspace, Microsoft 365, OBS, and working with AI.</p>
+  <h3>Languages</h3>
+  <p>Hindi (native), English, German, Gujarati, Sindhi.</p>
+  <h3>Off duty</h3>
+  <p>Organising spaces and systems, running, hiking, swimming, sketching people and sunsets.</p>
+</div></section>
+</main>
+
+<footer>
+  <div class="chev">&gt;&lt;</div>
+  <p>I like sharing stories, hiking, offering tea, everything art and organisation, and a combination of all these. So if you would like to exchange some knowledge, I will bring my tea to the Dolomites.</p>
+  <p>Or contact me at:
+    <!-- replace with your GitHub username -->
+    <a href="https://github.com/YOUR-USERNAME">GitHub</a>
+    <a href="https://www.linkedin.com/in/bhumi-gagnani-191a901b4/">LinkedIn</a>
+    <a href="mailto:gagnanibhumi99@gmail.com">Email</a>
+  </p>
+</footer>
 
 <script>
-/* =====================================================================
-   2. YOUR CONTENT: the only part you need to edit.
-   - Text goes inside "quotes". Keep the commas between items.
-   - To add an item: copy a whole { ... } block, paste next to the others, edit.
-   - To remove: delete its { ... } block.
-   - HTML works inside text: <a href="...">link</a>, <b>bold</b>, <em>highlight</em> (blue).
-   ===================================================================== */
-const SITE = {
-  name: "Bhumi Gagnani",
-  aka: "Junior Researcher, Environmental Engineer, Communicator · Climate and Earth Observation Data to Water Resource Management · India, Germany, Italy",
-  photo: "photo.jpeg",   // your picture, same folder, this name. If missing, it just hides.
-  headline: "I llike to talk, mostly about digging the historic climate data, while developing new indices and workflows using Satellite data",
-  sub: "A forever Science Communicator, chose to be an Environmental engineer, and grew as a Researcher. I turn decades of rainfall and satellite data into tools that help people prepare for floods and droughts.",
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const drops = document.querySelector('.drops');
+['23.4','NaN','0.87','mm','NDVI','1961','42','σ','2022','.nc','7.1','Δ'].forEach((t,i)=>{
+  const d = document.createElement('i');
+  d.textContent = t;
+  d.style.left = (i*37%92)+'%';
+  d.style.animationDelay = (-i*.43)+'s';
+  drops.append(d);
+});
 
-  /* Hero buttons (first one is highlighted) */
-  buttons: [
-    { label: "Say hello", href: "mailto:gagnanibhumi99@gmail.com" },
-    { label: "ORCID",  href: "https://orcid.org/0009-0006-3504-6705" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/bhumi-gagnani-191a901b4/" },
-    { label: "GitHub", href: "https://github.com/BhumiGagnani" }
-  ],
+const src = `import numpy as np, pandas as pd
+import xarray as xr, netCDF4
+import streamlit as st
+from scipy import stats
 
-  /* ORCID auto-sync: put your iD like "0000-0002-1825-0097" and the Research list loads live from ORCID.
-     Leave "" to use the manual list below. */
-  orcidId: "",
+rain = xr.DataArray(np.random.gamma(2,9,60))
+slope = stats.linregress(range(60),rain).slope
+me = pd.Series(["History", "Field",
+    "Research", "Recognition", "Magic"])
+for page in me:
+    print(page)
+    st.button(page)
+    st.image(f"images/{page.lower()}.jpg")`;
+const code = document.getElementById('code');
+new IntersectionObserver((e,o)=>{
+  if(!e[0].isIntersecting) return;
+  o.disconnect();
+  let n = still ? src.length : 0;
+  (function type(){ code.textContent = src.slice(0,n); if(n<src.length){n+=3; setTimeout(type,25);} })();
+},{threshold:.3}).observe(code.parentElement);
 
-  /* ---------- About ---------- */
-  tldr: "An environmental engineer, researcher and communicator who has worked from the plant floor to the satellite: India, Germany, Italy.",
-  about: [
-    "I started in the unglamorous, important end of water: keeping an industrial wastewater plant in Ahmedabad compliant while it treated 100 million litres a day for 130+ factories. That job taught me that environmental work is half engineering, half getting many different people to agree.",
-    "Then I moved to Europe, finished a master's in Hydro Science and Engineering at TU Dresden, and followed the rain to the Alps. At Eurac Research I analysed 60+ years of Alpine extreme precipitation, and today, as a Junior Researcher at the Institute for Earth Observation, I'm building open workflows that turn Sentinel-2 imagery into drought and flood risk indices.",
-    "I'm a problem-solver (not just with AI), an organiser of people and systems, and a fun Indian colleague who likes explaining data to non-experts, once with props on a science-slam stage. I'm now developing my niche in data analysis for research centres, NGOs and consultancies working on the environment."
-  ],
-  numbers: [
-    ["60+", "years of Alpine rainfall records analysed"],
-    ["1,000+", "high-impact rain events studied (1961–2022)"],
-    ["100 ML/day", "industrial wastewater plant, about 40 Olympic pools"],
-    ["130+", "industries and agencies I coordinated with"]
-  ],
-  outside: ["Running", "Hiking", "Swimming", "Sketching people & sunsets", "Organising spaces & systems", "Building communities"],
-
-  /* ---------- How I can help: shown to consultants / NGOs. Edit freely ---------- */
-  offers: [
-    { t: "Climate hazard analytics", d: "Extreme rainfall, flood exposure and vulnerability analysis from long-term station and satellite data, in Python, ready for planning and reporting." },
-    { t: "Open Earth observation workflows", d: "Reproducible openEO / Sentinel-2 pipelines for drought and flood indices, published openly (FAIR) so teams can reuse them." },
-    { t: "Compliance & stakeholder know-how", d: "Hands-on environmental compliance, ESG data and permitting experience, plus the patience to coordinate regulators, industry and vendors." },
-    { t: "Clear communication", d: "Talks, workshops, learning tools and storytelling that make technical results understandable to decision-makers." }
-  ],
-
-  /* ---------- Research ---------- */
-  publications: [
-    { date: "2026", title: "Spatio-temporal patterns and drivers of high-impact precipitation events in the European Alps (1961–2022)",
-      text: "<i>Water Resources Research</i>, with Lemus-Canovas, Brunner, Pittore, Zebisch & Crespi.",
-      links: [["Paper (DOI)","https://doi.org/10.1029/2025WR042165"],["Open-access record","https://bia.unibz.it/esploro/outputs/journalArticle/Spatio-Temporal-Patterns-and-Drivers-of-High-Impact/991007436721301241"],["HIPE dataset (Zenodo)","https://doi.org/10.5281/zenodo.17047822"]] },
-    { date: "May 2026", title: "Understanding the observed changes in High-Impact Precipitation Events across the European Alps",
-      text: "Poster, EGU General Assembly 2026, Vienna, with Lemus i Cánovas & Crespi.",
-      links: [["EGU abstract","https://meetingorganizer.copernicus.org/EGU26/EGU26-1064.html"],["Supplement (PDF)","https://presentations.copernicus.org/EGU26/EGU26-1064_supplement.pdf"],["Eurac record","https://hdl.handle.net/10863/54776"],["Eurac news","https://www.eurac.edu/en/news/center-for-climate-change-and-transformation/cdr-at-egu-2026-presentations-sessions-and-contributions"]] },
-    { date: "2026", title: "Italian Society for Climate Sciences (SISC) Annual Conference",
-      text: "Presentation of the Alpine rainfall work.", links: [["Programme (PDF)","https://files.sisclima.it/sisc2026_programme.pdf"]] },
-    { date: "2025", title: "Digital hydrogeology learning tools",
-      text: "EGU General Assembly 2025, Vienna: Streamlit apps and tidied notebooks used by 100+ students at TU Dresden.", links: [] }
-  ],
-
-  /* ---------- Talks, features & recognition ---------- */
-  features: [
-    { date: "2026", title: "Eurac Research: researcher profile", text: "Official profile at the Institute for Earth Observation.", links: [["eurac.edu","https://www.eurac.edu/en/people/bhumi-ashkaran-gagnani"]] },
-    { date: "2026", title: "ScienceSlam.IT: runner-up", text: "“When the Alps get soaked”: how climate data analysis improves weather forecasting, told with storytelling and props.", links: [["Watch","https://www.youtube.com/watch?v=hz3SFECGU-8"],["ScienceSlam.IT","https://www.scienceslam.it/en"]] },
-    { date: "Nov 2026", title: "SFSCON: Open Source, Open Doors", text: "An invitation to start PyLadies South Tyrol, followed by the first chapter meeting.", links: [["Talk page","https://www.sfscon.it/talks/open-source-open-doors-building-inclusive-communities-with-python/"],["PyLadies","https://pyladies.com"]] },
-    { date: "2025", title: "Stanford Doerr Global Sustainability Challenge", text: "Co-designed a flood preparedness toolkit.", links: [] },
-    { date: "2025", title: "Future Water Seminar (TU Graz & University of Arizona): 1st rank", text: "A community-focused adaptation plan for medieval Atlantic coastal towns facing sea-level rise.", links: [] },
-    { date: "2023", title: "World Environment Day event", text: "Organised a gathering of 200+ business owners.", links: [] },
-    { date: "2021", title: "HydroPod: patent granted", text: "Soil-free farming with treated municipal sewage; funded by Student Startup & Innovation Policy, Government of Gujarat. Also: All India Rank 900 in GATE (Environmental Science).", links: [] }
-  ],
-
-  /* ---------- Work ---------- */
-  work: [
-    { date: "2026 – now", title: "Junior Researcher, Institute for Earth Observation", org: "Eurac Research, Bolzano", href: "https://www.eurac.edu/en/institutes-centers", text: "Building openEO workflows and user-defined processes that compute drought and flood risk indices from Sentinel-2. Open on GitLab (FAIR); results as raster, vector or map." },
-    { date: "2026 – now", title: "Co-organizer, PyLadies South Tyrol", org: "PyLadies", href: "https://pyladies.com", text: "Launching the chapter: website, logo, posters, and two workshops (SFSCON 2026 and in-house at Eurac)." },
-    { date: "2025 – 2026", title: "Environmental Data Analyst (intern)", org: "Center for Climate Change and Transformation, Eurac Research", href: "https://www.eurac.edu/en/institutes-centers", text: "Analysed Alpine-wide high-impact rainfall events and linked them to fatalities and exposure to reveal cross-border vulnerability hotspots." },
-    { date: "2024 – 2025", title: "Student Research Assistant", org: "TU Dresden", href: "https://tu-dresden.de", text: "Open hydrogeology teaching tools, Streamlit apps, and a Python translation script (~80% accuracy) for multilingual question banks." },
-    { date: "2024 – 2025", title: "Student Research Assistant", org: "Max Planck Institute for Biogeochemistry, Jena", href: "https://www.bgc-jena.mpg.de", text: "Long-term lake and river water-storage analysis and time-series visualisation for global water modelling." },
-    { date: "2021 – 2023", title: "Environmental Engineer", org: "NTIEM, Ahmedabad", href: "", text: "Compliance, operations and stakeholder coordination for a 100 MLD industrial wastewater plant serving 130+ SMEs; reporting with IIT Bombay on upgrade planning; procurement and techno-legal documentation." }
-  ],
-
-  /* ---------- Toolbox & learning ---------- */
-  skills: ["Python","openEO & Sentinel-2","Precipitation & climate analysis","QGIS","Power BI","WEAP","SWMM","Streamlit","GitHub","Life cycle assessment","Environmental impact assessment","ESG data","Science communication"],
-  education: [
-    { date: "2023 – 2026", title: "M.Sc. Hydro Science and Engineering", text: "TU Dresden · grade 1.7" },
-    { date: "2017 – 2021", title: "B.E. Environmental Engineering", text: "L. D. College of Engineering · CGPA 8.67" }
-  ],
-  languages: "English · German · Hindi (native) · Gujarati · Sindhi",
-
-  /* ---------- Two places (coordinates are real; change text as you like) ---------- */
-  places: [["Ahmedabad","23.02° N, 72.57° E","Where I learned water at industrial scale."],["Bolzano","46.50° N, 11.35° E","Where I study it from the mountains and from space."]],
-
-  contact: "Open to research collaborations, data-analysis roles and speaking invitations. Write to me at <a href='mailto:gagnanibhumi99@gmail.com'>gagnanibhumi99@gmail.com</a>, or find me on <a href='https://www.linkedin.com/in/bhumi-gagnani-191a901b4/'>LinkedIn</a>."
-};
-
-/* =====================================================================
-   3. SECTION ORDER: reorder or delete lines to change the page.
-   ===================================================================== */
-const L = ([t,h]) => `<a href="${h}">${t}</a>`;
-const row = r => `<div class="row"><div class="date">${r.date}</div><div><h3>${r.href?`<a href="${r.href}">${r.title}</a>`:r.title}</h3>${r.org?`<p class="o">${r.org}</p>`:""}${r.text?`<p>${r.text}</p>`:""}${r.links&&r.links.length?`<div class="links">${r.links.map(L).join("")}</div>`:""}</div></div>`;
-const chips = a => `<div class="chips">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
-
-const SECTIONS = [
-  ["about","About", s => `<p class="tldr">${s.tldr}</p>${s.about.map(p=>`<p class="p">${p}</p>`).join("")}<div class="stats">${s.numbers.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div><p class="note" style="margin:0">Outside work</p>${chips(s.outside)}`],
-  ["help","How I can help", s => `<div class="cards">${s.offers.map(o=>`<div class="card"><h3>${o.t}</h3><p>${o.d}</p></div>`).join("")}</div>`],
-  ["research","Research", s => `<div id="pubs">${s.publications.map(row).join("")}</div><p class="note" id="orcidNote"></p>`],
-  ["features","Talks & recognition", s => s.features.map(row).join("")],
-  ["work","Work", s => s.work.map(row).join("")],
-  ["toolbox","Toolbox & learning", s => chips(s.skills)+`<div style="margin-top:1.6rem">${s.education.map(row).join("")}</div><p class="note">Languages: ${s.languages}</p>`],
-  ["places","Two places, one thread", s => `<div class="two">${s.places.map((p,i)=>`${i?'<div class="arrow">↔</div>':''}<div><b>${p[0]}</b><small>${p[1]}</small><p>${p[2]}</p></div>`).join("")}</div>`],
-  ["contact","Let's talk", s => `<p class="p">${s.contact}</p>`]
-];
-
-/* ===== Rendering (no need to edit below, except rain settings) ===== */
-const $=id=>document.getElementById(id);
-$("name").textContent=SITE.name; $("aka").textContent=SITE.aka;
-$("headline").innerHTML=SITE.headline; $("sub").textContent=SITE.sub;
-const ph=$("photo"); ph.src=SITE.photo; ph.onerror=()=>ph.remove();
-$("btns").innerHTML=SITE.buttons.map(b=>`<a href="${b.href}">${b.label}</a>`).join("");
-$("nav").innerHTML=SECTIONS.map(([id,h])=>`<a href="#${id}">${h}</a>`).join("");
-$("main").innerHTML=SECTIONS.map(([id,h,f],i)=>`<section id="${id}"><div class="num">${String(i+1).padStart(2,"0")}</div><h2>${h}</h2>${f(SITE)}</section>`).join("");
-$("foot").innerHTML=`© ${new Date().getFullYear()} ${SITE.name} · Alpine rain, mostly.`;
-
-if(SITE.orcidId){
-  fetch(`https://pub.orcid.org/v3.0/${SITE.orcidId}/works`,{headers:{Accept:"application/json"}}).then(r=>r.json()).then(d=>{
-    const items=(d.group||[]).map(g=>g["work-summary"][0]).map(w=>{
-      const doi=((w["external-ids"]||{})["external-id"]||[]).find(e=>e["external-id-type"]==="doi");
-      return {date:(w["publication-date"]&&w["publication-date"].year&&w["publication-date"].year.value)||"",title:w.title.title.value,
-              text:(w["journal-title"]&&w["journal-title"].value)||"",links:doi?[["DOI","https://doi.org/"+doi["external-id-value"]]]:[]};
-    }).sort((a,b)=>b.date-a.date);
-    if(items.length){$("pubs").innerHTML=items.map(row).join("");$("orcidNote").innerHTML=`Loaded live from <a href="https://orcid.org/${SITE.orcidId}">my ORCID record</a>.`}
-  }).catch(()=>{});
-}
-
-/* Light rain in the hero only. CUSTOMIZE: DROPS = how many (keep it low!), SPEED, OPACITY */
-(function(){
-  const DROPS=60, SPEED=7, OPACITY=.18, cv=$("rain"), c=cv.getContext("2d");
-  let w,h,d=[];
-  const fit=()=>{w=cv.width=cv.offsetWidth;h=cv.height=cv.offsetHeight};
-  fit(); addEventListener("resize",fit);
-  for(let i=0;i<DROPS;i++)d.push({x:Math.random()*2000,y:Math.random()*1000,l:8+Math.random()*14,v:.7+Math.random()*.6});
-  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  (function tick(){
-    c.clearRect(0,0,w,h); c.strokeStyle=`rgba(190,215,240,${OPACITY})`; c.lineWidth=1; c.beginPath();
-    d.forEach(p=>{c.moveTo(p.x%w,p.y);c.lineTo(p.x%w-p.l*.25,p.y+p.l);if(!still){p.y+=SPEED*p.v;p.x-=SPEED*.2*p.v;if(p.y>h){p.y=-20;p.x=Math.random()*w}}});
-    c.stroke(); if(!still)requestAnimationFrame(tick);
-  })();
-})();
+const tabs = [...document.querySelectorAll('nav button')];
+const track = document.querySelector('.track');
+const mark = i => tabs.forEach((b,j)=>b.setAttribute('aria-selected', i===j));
+const go = i => track.scrollTo({left:i*track.clientWidth, behavior:still?'auto':'smooth'});
+tabs.forEach((b,i)=>{
+  let wait;
+  b.onclick = ()=>{ go(i); document.querySelector('nav').scrollIntoView(); };
+  b.onpointerenter = e=>{ if(e.pointerType==='mouse') wait = setTimeout(()=>go(i),250); };
+  b.onpointerleave = ()=>clearTimeout(wait);
+});
+track.onscroll = ()=>mark(Math.round(track.scrollLeft/track.clientWidth));
+mark(0);
 </script>
 </body>
 </html>
