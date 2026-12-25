@@ -7,9 +7,9 @@
 <!-- UPLOAD THESE to the repository (same names, same places):
      video.mp4                 the data video (already reversed so the data pours DOWN into the funnel)
      poster.jpg                still frame shown while the video loads
-     images/profile.jpeg        round photo in the middle of the ring
-     images/history.png        childhood photo
-     images/field.jpeg          on-field photo
+     images/profile.jpg        round photo in the middle of the ring
+     images/history.jpg        childhood photo
+     images/field.jpg          on-field photo
      images/research1.jpg      research photo 1
      images/research2.jpg      research photo 2 (e.g. PyLadies / EGU)
      images/recognition.jpg    stage photo
@@ -41,22 +41,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--water);outline-offs
 .flow{position:relative;--fw:min(580px,96%)}
 .vw{position:absolute;inset:0;background:#26383b;visibility:hidden}
 .vw.ready{visibility:visible}
-.vw video{width:100%;height:100%;object-fit:cover;display:block}
+.vw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vw video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
 .vw:after{content:"";position:absolute;inset:0;background:rgba(10,20,22,.5)}
-.hero{position:relative;z-index:1;min-height:72svh;display:grid;place-content:center;text-align:center;padding:24px;color:#fff}
+.hero{position:relative;z-index:1;text-align:center;padding:32px 24px 12px;color:#fff}
 .hero>div{max-width:680px}
-h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:16px}
+h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
 .hero p{font-size:1.15rem}
 .pill,nav button{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:40px;padding:9px 18px;font:600 .95rem "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none}
-.hero .pill{margin-top:24px;border-color:#fff}
-.intro{position:relative;z-index:1;text-align:center;padding:12px 16px 0}
-.ring{position:relative;width:min(330px,90vw);aspect-ratio:1;margin:auto auto 30px}
+.hero .pill{margin-top:12px;border-color:#fff}
+.intro{position:relative;z-index:1;text-align:center;padding:4px 16px 0}
+.ring{position:relative;width:min(330px,90vw);aspect-ratio:1;margin:auto auto 22px}
 .ring:before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(236,238,233,.95);box-shadow:0 10px 34px rgba(0,0,0,.4)}
-.ring svg{position:absolute;inset:0;animation:spin 40s linear infinite}
-.ring text{font:600 12.5px "Source Sans 3",sans-serif;fill:var(--ink)}
+.ring svg{position:absolute;inset:0}
+.ring text{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.03em;fill:var(--ink)}
 .photo{position:absolute;inset:14%;border-radius:50%;overflow:hidden;background:var(--bg);display:grid;place-content:center}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@keyframes spin{to{transform:rotate(360deg)}}
 .rim{width:var(--fw);height:30px;margin:auto;border:3px solid #d7e6e4;border-radius:50%;background:rgba(10,25,28,.55)}
 .funnel{width:var(--fw);margin:-15px auto 0;background:rgba(15,30,32,.5);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);padding:28px 0 20px}
 pre{width:74%;max-width:370px;margin:auto;text-align:left;background:var(--ink);color:#dfeee9;border-radius:8px;padding:12px;font:11.5px/1.6 ui-monospace,monospace;overflow-x:auto;min-height:232px}
@@ -85,11 +85,6 @@ li::marker{color:var(--teal)}
 .ph{display:grid;place-content:center;text-align:center;aspect-ratio:4/5;border:2px dashed #55706f;background:rgba(255,255,255,.35);color:#2f4a4d;font-size:.85rem;padding:10px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 6px;clear:both}
 .pair .shot{float:none;width:100%;max-width:none;margin:0;aspect-ratio:4/3;object-fit:cover}
-.fact{display:inline-block;background:#f6e7a8;padding:8px 14px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:2px 3px 8px rgba(0,0,0,.18);font-size:.92rem;margin:0 0 14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 6px;clear:both}
-.stats div{background:var(--ink);color:#fff;border-radius:10px;padding:12px 14px;line-height:1.3}
-.stats b{display:block;font:700 1.6rem "Libre Caslon Text",serif;color:#9fd0d4}
-.stats span{font-size:.82rem;color:#c9d6d8}
 
 /* ---- ScienceSlam feature ---- */
 .feature{position:relative;clear:both;margin:14px 0 28px;border-radius:16px;overflow:hidden;background:var(--ink);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:rotate(-.7deg);transition:transform .3s}
@@ -98,7 +93,6 @@ li::marker{color:var(--teal)}
 .thumb img,.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:rgba(18,22,23,.85);border:3px solid #fff;display:grid;place-content:center;font-size:1.8rem;color:#fff;transition:transform .25s}
 .thumb:hover .play{transform:scale(1.15)}
-.medal{position:absolute;top:12px;left:12px;z-index:2;background:#f2c14e;color:var(--ink);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:20px}
 .cap{padding:14px 18px 18px}
 .cap h3{margin:0 0 4px;font-size:1.35rem}
 .cap p{font-size:.95rem;color:#d3dcde}
@@ -115,23 +109,26 @@ footer .more{font-size:.85rem;margin-top:10px;color:#aab6b8}
 <body>
 
 <div class="flow">
-  <div class="vw" id="vw"><video src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline></video></div>
+  <div class="vw" id="vw"><canvas id="cv"></canvas><video id="src" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline></video></div>
 
   <header class="hero">
     <div>
       <h1>Bhumi Gagnani</h1>
-      <p>I’m at my happiest when I can simplify the most complex-looking data, make quantified climate change easy to understand, help shape mitigation and adaptation measures, and hear different perspectives.</p>
+      <p>Making complex things make sense — connecting data, climate, and people to turn insights into meaningful action.</p>
       <a class="pill" href="#me">Pour in the data</a>
     </div>
   </header>
 
   <section class="intro" id="me">
     <div class="ring">
-      <svg viewBox="0 0 300 300" role="img" aria-label="Environmental engineer, researcher, data analyst, Earth observation science">
-        <path id="c" fill="none" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/>
-        <text><textPath href="#c" textLength="825">Environmental engineer  •  Researcher  •  Data analyst  •  Earth observation science  •</textPath></text>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Researcher, data analyst, Earth observation science, environmental engineer">
+        <path id="ct" fill="none" d="M18,150 a132,132 0 0,1 264,0"/>
+        <path id="cb" fill="none" d="M10,150 a140,140 0 0,0 280,0"/>
+        <text text-anchor="middle"><textPath href="#ct" startOffset="50%">Researcher  •  Data analyst</textPath></text>
+        <text text-anchor="middle"><textPath href="#cb" startOffset="50%">Earth observation science  •  Environmental engineer</textPath></text>
+        <circle cx="14" cy="150" r="2.6" fill="#3f6468"/><circle cx="286" cy="150" r="2.6" fill="#3f6468"/>
       </svg>
-      <div class="photo"><span>Photo</span><img src="images/profile.jpeg" alt="Bhumi Gagnani" onerror="this.remove()"></div>
+      <div class="photo"><span>Photo</span><img src="images/profile.jpg" alt="Bhumi Gagnani" onerror="this.remove()"></div>
     </div>
     <div class="rim"></div>
     <div class="funnel"><pre aria-label="Python code creating the five sections"><code id="code"></code></pre></div>
@@ -141,67 +138,20 @@ footer .more{font-size:.85rem;margin-top:10px;color:#aab6b8}
 </div>
 
 <nav role="tablist">
-  <button role="tab">History</button>
-  <button role="tab">On-field experience</button>
   <button role="tab">Research analyst</button>
+  <button role="tab">On-field experience</button>
+  <button role="tab">Education</button>
   <button role="tab">Public recognition</button>
   <button role="tab">Magic tricks learnt</button>
 </nav>
 
 <main class="track">
 
-<!-- ============ HISTORY ============ -->
-<section class="panel"><div class="wrap">
-  <img class="shot" src="images/history.png" alt="Bhumi as a child">
-  <h2>History</h2>
-  <p class="fact">Three countries, one thread: water.</p>
-  <h3>About me</h3>
-  <ul>
-    <li>Environmental engineer, researcher, communicator, problem solver (not just with AI), organiser of a global chapter, and a fun Indian colleague.</li>
-    <li>Office-to-field experience in multiple countries (India, Germany, Italy) doing environmental compliance.</li>
-    <li>Maintained operations of a 100,000 m³/d (aka 40 Olympic swimming pools) industrial water treatment plant.</li>
-    <li>Managed over 130 private and public sector stakeholders.</li>
-    <li>Developed groundwater modelling educational material as open source.</li>
-    <li>Analysed 60 years of precipitation data, now published in <i>Water Resources Research</i>.</li>
-    <li>Currently developing flood and drought risk indices using satellite data.</li>
-    <li>Seeking to apply these skills while developing my niche in data analysis for research centres, NGOs working in the environmental field, and consultants around the globe.</li>
-  </ul>
-  <div class="stats">
-    <div><b data-to="60">0</b><span>+ years of rainfall data analysed</span></div>
-    <div><b data-to="100000">0</b><span>m³ of wastewater a day, about 40 Olympic pools</span></div>
-    <div><b data-to="130">0</b><span>+ stakeholders coordinated</span></div>
-    <div><b data-to="3">0</b><span>countries: India, Germany, Italy</span></div>
-  </div>
-  <h3>Education</h3>
-  <ul>
-    <li><b>MSc Hydro Science and Engineering</b>, grade 1.7<br><span class="when">TU Dresden, Germany · October 2023 to March 2026</span></li>
-    <li><b>BE Environmental Engineering</b>, 8.67<br><span class="when">L. D. College of Engineering, India · August 2017 to June 2021</span></li>
-    <li><b>Higher Secondary School Certificate</b>, 84%<br><span class="when">T. &amp; T. V. Higher Education School, India · August 2015 to June 2017</span></li>
-  </ul>
-</div></section>
-
-<!-- ============ ON-FIELD ============ -->
-<section class="panel"><div class="wrap">
-  <img class="shot" src="images/field.jpeg" alt="Bhumi on site">
-  <h2>On-field experience</h2>
-  <p class="fact">100 million litres a day is about 40 Olympic swimming pools, every single day.</p>
-  <h3>Environmental Engineer · NTIEM, Ahmedabad, India</h3>
-  <p class="when">November 2021 to June 2023</p>
-  <ul>
-    <li>Worked for the compliance of a treatment plant treating 100 million litres of industrial wastewater per day from over 130 small and medium enterprises (SMEs).</li>
-    <li>Led water quality analysis, managed end-to-end operations, and regulatory reporting with the Indian Institute of Technology (IIT) Mumbai for upgradation planning.</li>
-    <li>Acted as a key liaison with stakeholders like state pollution control boards, member industries, vendors and enforcement agencies on regulatory issues, permits and compliance proceedings.</li>
-    <li>Coordinated procurement and service contracts for effluent treatment, sludge disposal and waste management, and supported techno-legal documentation.</li>
-  </ul>
-  <p style="margin-top:18px"><a href="mailto:gagnanibhumi99@gmail.com">Talk to me about compliance and operations</a></p>
-</div></section>
-
 <!-- ============ RESEARCH ============ -->
 <section class="panel"><div class="wrap">
   <h2>Research analyst</h2>
-  <p class="fact">60+ years of Alpine rain, one Python script at a time.</p>
   <div class="pair">
-    <img class="shot" src="images/research.jpeg" alt="Bhumi doing research">
+    <img class="shot" src="images/research1.jpg" alt="Bhumi doing research">
     <img class="shot" src="images/research2.jpg" alt="Bhumi presenting research">
   </div>
 
@@ -237,14 +187,38 @@ footer .more{font-size:.85rem;margin-top:10px;color:#aab6b8}
   </ul>
 </div></section>
 
+<!-- ============ ON-FIELD ============ -->
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/field.jpg" alt="Bhumi on site">
+  <h2>On-field experience</h2>
+  <h3>Environmental Engineer · NTIEM, Ahmedabad, India</h3>
+  <p class="when">November 2021 to June 2023</p>
+  <ul>
+    <li>Worked for the compliance of a treatment plant treating 100 million litres of industrial wastewater per day from over 130 small and medium enterprises (SMEs).</li>
+    <li>Led water quality analysis, managed end-to-end operations, and regulatory reporting with the Indian Institute of Technology (IIT) Mumbai for upgradation planning.</li>
+    <li>Acted as a key liaison with stakeholders like state pollution control boards, member industries, vendors and enforcement agencies on regulatory issues, permits and compliance proceedings.</li>
+    <li>Coordinated procurement and service contracts for effluent treatment, sludge disposal and waste management, and supported techno-legal documentation.</li>
+  </ul>
+  <p style="margin-top:18px"><a href="mailto:gagnanibhumi99@gmail.com">Talk to me about compliance and operations</a></p>
+</div></section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="panel"><div class="wrap">
+  <img class="shot" src="images/history.jpg" alt="Bhumi as a child">
+  <h2>Education</h2>
+  <ul>
+    <li><b>MSc Hydro Science and Engineering</b>, grade 1.7<br><span class="when">TU Dresden, Germany · October 2023 to March 2026</span></li>
+    <li><b>BE Environmental Engineering</b>, 8.67<br><span class="when">L. D. College of Engineering, India · August 2017 to June 2021</span></li>
+    <li><b>Higher Secondary School Certificate</b>, 84%<br><span class="when">T. &amp; T. V. Higher Education School, India · August 2015 to June 2017</span></li>
+  </ul>
+</div></section>
+
 <!-- ============ RECOGNITION ============ -->
 <section class="panel"><div class="wrap">
   <h2>Public recognition</h2>
-  <p class="fact">A stage, two papers, a poster and a patent: four ways of sharing the same curiosity.</p>
 
   <!-- Science Slam: click the thumbnail and the video plays right here -->
   <div class="feature">
-    <span class="medal">🏆 Runner-up · ScienceSlam.IT 2026</span>
     <button class="thumb" id="slam" aria-label="Play the ScienceSlam talk">
       <img src="https://i.ytimg.com/vi/hz3SFECGU-8/hqdefault.jpg" alt="">
       <span class="play">▶</span>
@@ -252,12 +226,12 @@ footer .more{font-size:.85rem;margin-top:10px;color:#aab6b8}
     <div class="cap">
       <h3>“When the Alps get soaked”</h3>
       <ul>
-        <li>Using storytelling and props, I explained how climate data analysis helps improve weather forecasting.</li>
+        <li>Runner-up, ScienceSlam.IT 2026. Using storytelling and props, I explained how climate data analysis helps improve weather forecasting.</li>
         <li>Press play to watch it right here, or <a href="https://www.youtube.com/watch?v=hz3SFECGU-8" target="_blank" rel="noopener">open it on YouTube</a> · <a href="https://www.scienceslam.it/en" target="_blank" rel="noopener">ScienceSlam.IT</a></li>
       </ul>
     </div>
   </div>
-  <img class="shot" src="images/recognition.avif" alt="Bhumi on stage">
+  <img class="shot" src="images/recognition.jpg" alt="Bhumi on stage">
 
   <h3>Publications</h3>
   <ul>
@@ -298,9 +272,8 @@ footer .more{font-size:.85rem;margin-top:10px;color:#aab6b8}
 
 <!-- ============ MAGIC TRICKS ============ -->
 <section class="panel"><div class="wrap">
-  <img class="shot" src="images/magic.jpeg" alt="Bhumi off duty">
+  <img class="shot" src="images/magic.jpg" alt="Bhumi off duty">
   <h2>Magic tricks learnt</h2>
-  <p class="fact">Also makes cards and cookies.</p>
   <h3>Skills</h3>
   <ul>
     <li>Qualitative and quantitative research and reporting</li>
@@ -369,13 +342,22 @@ const nav = document.querySelector('nav'), tabs = [...document.querySelectorAll(
 
 /* ---- draw the video into a funnel shape: wide at the top, narrowing through the funnel to the spout ---- */
 const flow = document.querySelector('.flow'), vw = document.getElementById('vw');
+/* The whole landscape video is drawn at full width and repeated downwards, so the spreadsheet text stays small */
+const cv=document.getElementById('cv'), cctx=cv.getContext('2d'), vid=document.getElementById('src');
+let CW=1,CH=1;
+function sizeCv(){ const r=vw.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); CW=cv.width=Math.max(1,r.width*d); CH=cv.height=Math.max(1,r.height*d); }
+(function draw(){
+  if(vid.readyState>=2 && vid.videoWidth){ const th=CW*vid.videoHeight/vid.videoWidth; for(let y=0;y<CH;y+=th) cctx.drawImage(vid,0,y,CW,th); }
+  requestAnimationFrame(draw);
+})();
+vid.play().catch(()=>{});
 function shape(){
   const q = s => document.querySelector(s).getBoundingClientRect();
   const F = flow.getBoundingClientRect(), h = q('.hero'), f = q('.funnel'), c = q('.cone'), s = q('.spout');
   const X = v => (v-F.left).toFixed(0)+'px', Y = v => (v-F.top).toFixed(0)+'px';
   const cx = (f.left+f.right)/2, hw = c.width*.06;
   vw.style.clipPath = `polygon(0 0,100% 0,100% ${Y(h.bottom)},${X(f.right)} ${Y(f.top)},${X(f.right-f.width*.12)} ${Y(f.bottom)},${X(cx+hw)} ${Y(c.bottom)},${X(cx+hw)} ${Y(s.bottom)},${X(cx-hw)} ${Y(s.bottom)},${X(cx-hw)} ${Y(c.bottom)},${X(f.left+f.width*.12)} ${Y(f.bottom)},${X(f.left)} ${Y(f.top)},0 ${Y(h.bottom)})`;
-  vw.classList.add('ready');
+  sizeCv(); vw.classList.add('ready');
 }
 shape(); addEventListener('load',shape); addEventListener('resize',shape);
 if(document.fonts) document.fonts.ready.then(shape);
@@ -394,8 +376,8 @@ from scipy import stats
 
 rain = xr.DataArray(np.random.gamma(2,9,60))
 slope = stats.linregress(range(60),rain).slope
-me = pd.Series(["History", "Field",
-    "Research", "Recognition", "Magic"])
+me = pd.Series(["Research", "Field",
+    "Education", "Recognition", "Magic"])
 for page in me:
     print(page)
     st.button(page)
@@ -420,16 +402,6 @@ tabs.forEach((b,i)=>{
 });
 track.onscroll = ()=>mark(Math.round(track.scrollLeft/track.clientWidth));
 mark(0);
-
-/* ---- numbers count up when they come into view ---- */
-const io = new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting) return; io.unobserve(e.target);
-  const to = +e.target.dataset.to; let t0;
-  const step = t=>{ t0 = t0||t; const k = still?1:Math.min((t-t0)/1200,1);
-    e.target.textContent = Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en'); if(k<1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}),{threshold:.6});
-document.querySelectorAll('[data-to]').forEach(b=>io.observe(b));
 
 /* ---- Science Slam: the thumbnail turns into the real YouTube player on click ---- */
 document.getElementById('slam').onclick = function(){
